@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parcel Tracking System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== CHOICE PAGE ===== -->
+<div id="choicePage">
+    <h2>Welcome to Parcel Tracking System</h2>
+    <button id="customerBtn">👤 Customer Login</button>
+    <button id="adminBtn">🛠 Admin Login</button>
+    <p>Don’t have an account? <button id="signupBtn">📝 Create Account</button></p>
+</div>
+
+<!-- ===== SIGNUP PAGE ===== -->
+<div id="signupPage" class="page" style="display:none;">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+        <input type="text" id="new_username" name="username" placeholder="Username" required>
+        <input type="password" id="new_password" name="password" placeholder="Password" required>
+        <input type="text" id="new_fullname" name="fullname" placeholder="Full Name" required>
+        <input type="email" id="new_email" name="email" placeholder="Email" required>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p id="signupMsg" class="error"></p>
+    <button id="backToChoice">⬅ Back</button>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage" class="page" style="display:none;">
+    <h2>Login</h2>
+    <form id="loginForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p id="error-msg" class="error"></p>
+</div>
+
+<!-- ===== PUBLIC PAGE ===== -->
+<div id="publicPage" class="page" style="display:none;">
+    <header><h1>📦 Track Your Parcel</h1></header>
+    <form id="trackForm">
+        <input type="text" id="tracking_no" placeholder="Tracking No" required>
+        <button type="submit">Track</button>
+    </form>
+    <div id="result"></div>
+    <button id="logoutPublic" class="admin-btn">Logout</button>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div id="adminPage" class="page" style="display:none;">
+    <header>
+        <h1>📦 Admin Panel</h1>
+    </header>
+    <main>
+        <!-- Menu -->
+        <div id="adminMenu" class="admin-menu">
+            <button id="btnAdd">➕ Add Parcel</button>
+            <button id="btnUpdate">✏️ Update Parcel</button>
+            <button id="btnDelete">🗑️ Delete Parcel</button>
+            <button id="logoutAdmin">🚪 Logout</button>
+        </div>
+
+        <!-- Add Parcel -->
+        <div id="addSection" class="admin-section" style="display:none;">
+            <h3>Add Parcel</h3>
+            <form id="addForm">
+                <input type="text" id="add_tracking_no" name="tracking_no" placeholder="Tracking No" required>
+                <input type="text" id="sender_name" name="sender_name" placeholder="Sender Name" required>
+                <input type="text" id="receiver_name" name="receiver_name" placeholder="Receiver Name" required>
+                <input type="text" id="add_status" name="status" placeholder="Pending/Shipped/Delivered" required>
+                <input type="date" id="delivery_date" name="delivery_date" required>
+                <input type="text" id="delivery_man" name="delivery_man" placeholder="Delivery Man Name" required>
+                <input type="text" id="delivery_phone" name="delivery_phone" placeholder="Delivery Man Phone" required>
+                <button type="submit">Add Parcel</button>
+            </form>
+            <div id="addMsg"></div>
+        </div>
+
+        <!-- Update Parcel -->
+        <div id="updateSection" class="admin-section" style="display:none;">
+            <h3>Update Parcel</h3>
+            <form id="updateForm">
+                <input type="text" id="update_tracking_no" name="tracking_no" placeholder="Tracking No" required>
+                <input type="text" id="update_status" name="status" placeholder="New Status" required>
+                <input type="date" id="update_date" name="delivery_date" required>
+                <input type="text" id="update_man" name="delivery_man" placeholder="Delivery Man Name">
+                <input type="text" id="update_phone" name="delivery_phone" placeholder="Delivery Man Phone">
+                <button type="submit">Update Parcel</button>
+            </form>
+            <div id="updateMsg"></div>
+        </div>
+
+        <!-- Delete Parcel -->
+        <div id="deleteSection" class="admin-section" style="display:none;">
+            <h3>Delete Parcel</h3>
+            <form id="deleteForm">
+                <input type="text" id="delete_tracking_no" name="tracking_no" placeholder="Tracking No" required>
+                <button type="submit">Delete Parcel</button>
+            </form>
+            <div id="deleteMsg"></div>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
